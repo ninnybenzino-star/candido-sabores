@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cândido Sabores — De Gurué para o Mundo</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F1ECE4;
+      --primary: #6E1418;
+      --primary-dark: #4B0C0F;
+      --accent: #D48A1C;
+      --text: #1E1B18;
+      --muted: #5C554E;
+      --border: #E3DBD0;
+      --whatsapp: #1B7F4E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* Barra de navegação */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; color: #fff; letter-spacing: 0.2px; }
+    .brand span { display: block; font-size: 0.78rem; font-weight: 500; color: #F2D7D8; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; }
+    .nav-links a { text-decoration: none; color: #fff; font-weight: 600; opacity: 0.92; }
+    .nav-links a:hover { opacity: 1; color: #FFD27D; }
+
+    /* Hero / Cabeçalho vermelho-vinho com fundo de pratos */
+    .hero-banner {
+      background:
+        linear-gradient(120deg, rgba(110, 20, 24, 0.92), rgba(75, 12, 15, 0.86)),
+        url("imagens/Bufe.jpg") center/cover no-repeat;
+      color: #fff;
+      padding: 46px 0 40px;
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+    }
+    .badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.14); color: #FFD27D;
+      border: 1px solid rgba(255, 210, 125, 0.35); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.85rem); line-height: 1.15; color: #fff; margin-bottom: 14px; }
+    .hero p { color: #F5E8E8; margin-bottom: 22px; font-size: 1rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: 10px; text-decoration: none;
+      font-weight: 700; border: none; cursor: pointer; font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.22); }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 1.5px solid #fff; }
+
+    /* Cartão do Chef Cândido no canto do cabeçalho */
+    .chef-hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+    }
+    .chef-hero-card img {
+      width: 100%; height: 270px; object-fit: cover; object-position: top; display: block;
+    }
+    .chef-hero-card .chef-info { padding: 14px 16px; }
+    .chef-hero-card h2 { font-size: 1.05rem; color: #FFD27D; margin-bottom: 4px; }
+    .chef-hero-card p { font-size: 0.86rem; color: #F5E8E8; margin: 0; }
+
+    /* Faixa de contactos rápidos */
+    .quick-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .quick-bar .container {
+      display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between;
+    }
+    .quick-bar strong { color: var(--primary); }
+
+    section { padding: 38px 0; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 { font-size: 1.6rem; color: var(--primary); }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .filter-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(30,27,24,0.09); }
+    .card-img-wrap { width: 100%; height: 165px; overflow: hidden; background: var(--surface-alt); }
+    .card-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.06); }
+    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
+    .card-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .card h3 { font-size: 1rem; }
+    .price {
+      font-weight: 800; color: var(--primary); background: var(--surface-alt);
+      padding: 4px 10px; border-radius: 8px; white-space: nowrap; font-size: 0.86rem;
+    }
+    .card small { color: var(--muted); display: block; }
+    .order-link { font-size: 0.88rem; font-weight: 700; color: var(--whatsapp); text-decoration: none; }
+
+    /* Secção da equipa */
+    .team-box {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 10px 24px rgba(30, 27, 24, 0.06);
+    }
+    .team-box img { width: 100%; height: 380px; object-fit: cover; object-position: top; display: block; }
+    .team-text { padding: 26px; }
+    .team-text h3 { font-size: 1.4rem; color: var(--primary); margin-bottom: 10px; }
+    .team-text p { color: var(--muted); margin-bottom: 14px; }
+
+    .chef-box {
+      background: var(--primary); color: #fff; border-radius: 18px; padding: 28px;
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; align-items: center;
+    }
+    .chef-box h2 { font-size: 1.5rem; margin-bottom: 10px; }
+    .chef-box p { color: #F5ECEA; margin-bottom: 14px; }
+    .chef-panel {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px; padding: 16px; font-size: 0.92rem;
+    }
+
+    footer {
+      background: var(--primary-dark); color: #F2E6E6;
+      padding: 26px 0; margin-top: 24px; font-size: 0.9rem;
+    }
+    .footer-grid { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .float-wa {
+      position: fixed; right: 18px; bottom: 18px; z-index: 30;
+      background: var(--whatsapp); color: #fff; padding: 12px 18px;
+      border-radius: 999px; text-decoration: none; font-weight: 700;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+      animation: pulseWa 2.6s infinite;
+    }
+    @keyframes pulseWa {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @media (max-width: 820px) {
+      .hero, .team-box, .chef-box { grid-template-columns: 1fr; }
+      .chef-hero-card img { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        Cândido Sabores
+        <span>De Gurué para o Mundo • 24 Horas</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#ementa">Ementa</a>
+        <a href="#mocambique">Sabores Locais</a>
+        <a href="#extras">Saladas, Sobremesas & Bolos</a>
+        <a href="#servicos">Buffets & Serviços</a>
+        <a href="#equipa">Equipa</a>
+        <a href="#chef">Chef & Eventos</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-banner">
+    <div class="container hero">
+      <div>
+        <span class="badge">De Gurué para o Mundo • Aberto 24h</span>
+        <h1>Sabor autêntico, do prato do dia ao serviço de Chef internacional.</h1>
+        <p>
+          Refeições completas, petiscos, pizzas, buffets para empresas e eventos, e especialidades
+          zambezianas e moçambicanas em Cine Gurué. Peça direto no WhatsApp ou contrate o Chef Cândido
+          em Moçambique e no estrangeiro.
+        </p>
+        <div class="actions">
+          <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+          <a class="btn btn-outline" href="#ementa">Ver Ementa</a>
+        </div>
+      </div>
+
+      <div class="chef-hero-card">
+        <img src="imagens/Chefe.jpeg" alt="Chef Cândido Sabores" onerror="this.style.display='none'" />
+        <div class="chef-info">
+          <h2>Chef Cândido</h2>
+          <p>Gastronomia de Gurué para o Mundo • Eventos & À la Carte</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-bar">
+    <div class="container">
+      <span><strong>Localização:</strong> Cine Gurué</span>
+      <span><strong>Horário:</strong> 24 horas (Estamos abertos)</span>
+      <span><strong>WhatsApp principal:</strong> 869 015 442</span>
+      <span><strong>Chamadas (alt.):</strong> 847 705 612</span>
+      <span><strong>E-mail:</strong> Candidovictorino843@gmail.com</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="ementa" class="reveal visible">
+      <div class="section-head">
+        <h2>Ementa Principal</h2>
+        <p>Alguns pratos já têm preço confirmado; os restantes ficam disponíveis por consulta direta.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="todos">Todos</button>
+        <button class="filter-btn" data-cat="pratos">Pratos & Refeições</button>
+        <button class="filter-btn" data-cat="petiscos">Petiscos, Pizzas & Lanches</button>
+      </div>
+      <div class="grid" id="menuGrid"></div>
+    </section>
+
+    <section id="mocambique" class="reveal">
+      <div class="section-head">
+        <h2>Pratos Zambezianos & Moçambicanos</h2>
+        <p>Sabores tradicionais da região — consulte disponibilidade no WhatsApp.</p>
+      </div>
+      <div class="grid" id="localGrid"></div>
+    </section>
+
+    <section id="extras" class="reveal">
+      <div class="section-head">
+        <h2>Saladas, Sobremesas & Bolos</h2>
+        <p>Acompanhamentos, doces, pratos especiais e bolos por encomenda — consulte no WhatsApp.</p>
+      </div>
+      <div class="grid" id="extrasGrid"></div>
+    </section>
+
+    <section id="servicos" class="reveal">
+      <div class="section-head">
+        <h2>Serviços Prestados & Buffets</h2>
+        <p>Soluções completas para empresas, casamentos, aniversários e celebrações.</p>
+      </div>
+      <div class="grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="equipa" class="reveal">
+      <div class="section-head">
+        <h2>A Nossa Equipa</h2>
+        <p>Dedicação diária na preparação e atendimento ao cliente em Cine Gurué.</p>
+      </div>
+      <div class="team-box">
+        <img src="imagens/Equipe-de-candido-sabores.jpeg" alt="Equipa Cândido Sabores" onerror="this.style.display='none'" />
+        <div class="team-text">
+          <h3>Hospitalidade e qualidade em cada pedido</h3>
+          <p>
+            A equipa do <strong>Cândido Sabores</strong> trabalha todos os dias para levar o melhor
+            da cozinha moçambicana e internacional até à sua mesa — seja em marmitas, refeições
+            no local, buffets empresariais ou grandes eventos.
+          </p>
+          <a class="btn btn-wa" id="teamWa" href="#" target="_blank" rel="noopener">Falar com a Equipa</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="chef" class="reveal">
+      <div class="chef-box">
+        <div>
+          <h2>Chef de Cozinha à la Carte — Nacional & Internacional</h2>
+          <p>
+            Disponível para trabalhos em todo o país e no estrangeiro, com contacto direto para
+            empreiteiros, hotéis, empresas e eventos privados.
+          </p>
+          <a class="btn btn-wa" id="chefWa" href="#" target="_blank" rel="noopener">Solicitar Orçamento de Chef</a>
+        </div>
+        <div class="chef-panel">
+          <strong>Formatos de contratação:</strong><br />
+          • Catering e buffets corporativos<br />
+          • Apoio a empreiteiros e equipas<br />
+          • Menus temáticos moçambicanos
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contactos">
+    <div class="container footer-grid">
+      <div>
+        <strong>Cândido Sabores</strong> — De Gurué para o Mundo (Cine Gurué)<br />
+        TikTok, Facebook e Instagram: @candidosabores / Candido da Angela
+      </div>
+      <div>
+        WhatsApp: 869015442 • Alternativo: 847705612<br />
+        E-mail: Candidovictorino843@gmail.com
+      </div>
+    </div>
+  </footer>
+
+  <a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+  <script>
+    const WA_NUMBER = "258869015442";
+    const waUrl = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+    const menuItems = [
+      { nome: "Frango com batata", preco: "", cat: "pratos", nota: "Refeição completa", img: "imagens/Franco-com-batata.jpg" },
+      { nome: "Guisado de frango", preco: "", cat: "pratos", nota: "Refeição", img: "imagens/Guisado-de-frango.jpg" },
+      { nome: "Camarão com batata e arroz", preco: "550 MT", cat: "pratos", nota: "Preço confirmado", img: "imagens/camarao-com-batata-frita-e-arroz-.webp" },
+      { nome: "Guisado de Camarão", preco: "", cat: "pratos", nota: "Especialidade de marisco", img: "imagens/Guisado-de-Camarão.jpg" },
+      { nome: "Arroz e Carne de Cabrito", preco: "", cat: "pratos", nota: "Sabor tradicional", img: "imagens/Arrroz-e-Carne-de-Cabrito.jpg" },
+      { nome: "Pizza com musarela e Tomate", preco: "770 MT", cat: "petiscos", nota: "Preço confirmado", img: "imagens/Pizza-com-musarela-e-Tomate.jpg" },
+      { nome: "Pizza de camarão", preco: "", cat: "petiscos", nota: "Grande", img: "imagens/Pizza-de-camarão.jpg" },
+      { nome: "Hamburguer simples", preco: "225–325 MT", cat: "petiscos", nota: "Na hora", img: "imagens/Hambúrguer-Simples.avif" },
+      { nome: "Combo Clássico de Hambúrguer", preco: "", cat: "petiscos", nota: "Com batatas fritas", img: "imagens/Combo-classico-de-hamburguer-e-batatas-fritas-com-ketchup.avif" },
+      { nome: "Sandes com Palone e Alface", preco: "", cat: "comida rapida", nota: "Lanche rápido", img: "imagens/Sandes-com-Palone-e-Alface.jpg" },
+      { nome: "Sandes de Bif", preco: "", cat: "fest fude", nota: "Lanche", img: "imagens/Sandes-de-Bif.jpg" },
+    ];
+
+
+    const localItems = [
+      { nome: "Chima com Molho de Coco", catLabel: "Especialidade", nota: "Sabor tradicional da região", img: "imagens/Chima-com-Molo-de-Coco.jpg" },
+      { nome: "Matapa com arroz", catLabel: "Especialidade", nota: "Clássico moçambicano", img: "imagens/Matapa-com-arroz.jpg" },
+      { nome: "Chima com Peixe e Couve", catLabel: "Especialidade", nota: "Tradição local", img: "imagens/Chima-com-Peixe-Cuove.jpg" },
+      { nome: "Mucapata", catLabel: "Especialidade", nota: "Tradição zambeziana", img: "imagens/Mucapata jpg.jpg" },
+      { nome: "Arroz Couve e caril de Amendoim", catLabel: "Especialidade", nota: "Receita regional", img: "imagens/Arroz-cove-e-caril-de-Amendoin.jpg" }
+    ];
+
+    const extrasItems = [
+      { nome: "Salada de Alface com Maionese", catLabel: "Salada", nota: "Acompanhamento fresco", img: "imagens/Salada-de-Alface-com-Maionese.jpg" },
+     {nome:"Salada de Alface com Maioneses", catLabel:"Salada", nota: "Acompanhamento fresco", img: "imagens/Salada-de-Alface-com-Maionese.jpg" },
+      { nome: "Mistura de alface, pepino e saladas", catLabel: "Salada", nota: "Opção leve", img: "imagens/Mistura-de-alface-pepino-e-saladas.jpg" },
+      { nome: "Molhos", catLabel: "Extra", nota: "Sabores variados", img: "imagens/Molhos.jpg" },
+      { nome: "Molho de Salada", catLabel: "Extra", nota: "Acompanhamento", img: "imagens/Molho-de-salada.webp" },
+      { nome: "Mioneses Cozido de Batata", catLabel: "Acompanhamento", nota: "Especial da casa", img: "imagens/Maioneses-cuzido-de-Batata.jpg" },
+      { nome: "Sobremesas da Casa", catLabel: "Sobremesa", nota: "Doces variados", img: "imagens/Sobrimesas-de-Casa.jpg" },
+      { nome: "Delícia de Limão / Pudim", catLabel: "Sobremesa", nota: "Sob encomenda", img: "imagens/Delicia-de-limao-Pudim.webp" },
+      { nome: "Sobremesas Variadas", catLabel: "Sobremesa", nota: "Para eventos", img: "imagens/Sobramesas-Variadas.jpg" },
+      { nome: "Bolo de chocolate", catLabel: "Bolos", nota: "Por encomenda", img: "imagens/Bolo-de-chocolate.jpg" },
+      { nome: "Bolo com cobertura de leite", catLabel: "Bolos", nota: "Por encomenda", img: "imagens/Bolo-com-cobertura-de-leite.jpg" },
+      { nome: "Bolo redondo", catLabel: "Bolos", nota: "Aniversários", img: "imagens/Bolo-redondo.jpg" },
+      { nome: "Bolos Variados", catLabel: "Bolos", nota: "Celebrações", img: "imagens/Bolos-variados.jpg" }
+    ];
+
+    const servicesItems = [
+      { nome: "Buffet para Reuniões Empresariais", catLabel: "Empresas", nota: "Coffee breaks, almoços e catering corporativo", img: "imagens/Alimentos-de-buffet-de-Reunioes-Enpresarial.avif" },
+      { nome: "Buffet para Aniversarios", catLabel: "Eventos", nota: "Montagem completa e variedade de pratos", img: "imagens/Bufe-para-Aniversarios.jpg" },
+      { nome: "Buffet para Casamentos", catLabel: "Eventos", nota: "Serviço de mesa e equipa dedicada", img: "imagens/Bufffet-para-Casamento-.jpg" },
+      { nome: "Buffet Principal", catLabel: "Eventos", nota: "Atendimento para grupos e refeições corridas", img: "imagens/Bufe-Principal.jpg" }
+    ];
+
+    const menuGrid = document.getElementById("menuGrid");
+    const localGrid = document.getElementById("localGrid");
+    const extrasGrid = document.getElementById("extrasGrid");
+    const servicesGrid = document.getElementById("servicesGrid");
+
+    function renderCard(item, waText, badgeText) {
+      return `
+        <article class="card">
+          ${item.img ? `<div class="card-img-wrap"><img src="${item.img}" alt="${item.nome}" onerror="this.parentElement.style.display='none'"></div>` : ""}
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <h3>${item.nome}</h3>
+                <small>${item.nota}</small>
+              </div>
+              ${badgeText ? `<span class="price">${badgeText}</span>` : ""}
+            </div>
+            <a class="order-link" target="_blank" rel="noopener" href="${waUrl(waText)}">
+              ${item.preco ? "Pedir no WhatsApp →" : "Consultar no WhatsApp →"}
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMenu(cat = "todos") {
+      const list = cat === "todos" ? menuItems : menuItems.filter(i => i.cat === cat);
+      menuGrid.innerHTML = list.map(item =>
+        renderCard(
+          item,
+          `Olá Cândido Sabores! Gostaria de saber mais sobre: ${item.nome}${item.preco ? ` (${item.preco})` : ""}.`,
+          item.preco
+        )
+      ).join("");
+    }
+
+    localGrid.innerHTML = localItems.map(item =>
+      renderCard(item, `Olá Cândido Sabores! Gostaria de consultar: ${item.nome}.`, item.catLabel)
+    ).join("");
+
+    extrasGrid.innerHTML = extrasItems.map(item =>
+      renderCard(item, `Olá Cândido Sabores! Gostaria de consultar: ${item.nome}.`, item.catLabel)
+    ).join("");
+
+    servicesGrid.innerHTML = servicesItems.map(item =>
+      renderCard(item, `Olá Cândido Sabores! Gostaria de solicitar orçamento para: ${item.nome}.`, item.catLabel)
+    ).join("");
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMenu(btn.dataset.cat);
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    document.getElementById("heroWa").href = waUrl("Olá Cândido Sabores! Gostaria de fazer um pedido.");
+    document.getElementById("teamWa").href = waUrl("Olá equipa Cândido Sabores! Gostaria de fazer uma encomenda.");
+    document.getElementById("floatWa").href = waUrl("Olá Cândido Sabores! Preciso de atendimento.");
+    document.getElementById("chefWa").href = waUrl("Olá Chef Cândido! Gostaria de solicitar orçamento para serviço de cozinha/eventos.");
+
+    renderMenu();
+  </script>
+</body>
+</html>
